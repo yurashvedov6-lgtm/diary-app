@@ -1,4 +1,4 @@
- * {
+* {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -22,12 +22,48 @@ h1 {
     color: #1f2937;
 }
 
+h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: #111827;
+}
+
+.hidden {
+    display: none !important;
+}
+
 .card {
     background: #ffffff;
     padding: 20px;
     border-radius: 10px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     margin-bottom: 20px;
+}
+
+.auth-card {
+    max-width: 440px;
+    margin: 0 auto 24px;
+}
+
+.auth-hint {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 16px;
+}
+
+.auth-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+}
+
+.user-email {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+    word-break: break-all;
 }
 
 .form-group {
@@ -44,6 +80,8 @@ label {
 
 input[type="text"],
 input[type="date"],
+input[type="email"],
+input[type="password"],
 textarea {
     width: 100%;
     padding: 10px 12px;
@@ -81,13 +119,18 @@ textarea:focus {
     transition: background-color 0.2s;
 }
 
+.btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
 .btn-primary {
     background-color: #2563eb;
     color: #ffffff;
     width: 100%;
 }
 
-.btn-primary:hover {
+.btn-primary:hover:not(:disabled) {
     background-color: #1d4ed8;
 }
 
@@ -96,8 +139,22 @@ textarea:focus {
     color: #374151;
 }
 
-.btn-secondary:hover {
+.btn-secondary:hover:not(:disabled) {
     background-color: #d1d5db;
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+.error-message {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background-color: #fee2e2;
+    color: #b91c1c;
+    font-size: 14px;
 }
 
 .notes-list {

@@ -10,40 +10,66 @@
     <div class="container">
         <h1>Блокнот-ежедневник</h1>
 
-        <!-- Форма добавления новой заметки -->
-        <form id="note-form" class="card">
-            <div class="form-group">
-                <label for="note-date">Дата заметки:</label>
-                <input type="date" id="note-date" required>
-            </div>
-            <div class="form-group">
-                <label for="note-title">Заголовок:</label>
-                <input type="text" id="note-title" placeholder="Например: Встреча, задачи на день..." required>
-            </div>
-            <div class="form-group">
-                <label for="note-text">Текст заметки:</label>
-                <textarea id="note-text" rows="4" placeholder="Введите текст заметки..." required></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary">Сохранить заметку</button>
-        </form>
-
-        <!-- Поисковая строка по дате и тексту -->
-        <div class="search-bar card">
-            <div class="search-group">
-                <label for="search-date">Поиск по дате:</label>
-                <input type="date" id="search-date">
-            </div>
-            <div class="search-group">
-                <label for="search-text">Поиск по слову:</label>
-                <input type="text" id="search-text" placeholder="Ключевое слово...">
-            </div>
-            <button type="button" id="reset-search" class="btn btn-secondary">Сбросить</button>
+        <!-- Панель статуса пользователя (видна после входа) -->
+        <div id="auth-bar" class="auth-bar card hidden">
+            <span id="user-email" class="user-email"></span>
+            <button type="button" id="logout-btn" class="btn btn-secondary btn-sm">Выйти</button>
         </div>
 
-        <!-- Список сохраненных заметок -->
-        <div id="notes-list" class="notes-list"></div>
+        <!-- Форма входа в аккаунт (видна до входа) -->
+        <form id="auth-form" class="card auth-card">
+            <h2>Вход в дневник</h2>
+            <p class="auth-hint">Введите email и пароль, созданные в Firebase Authentication.</p>
+            <div class="form-group">
+                <label for="auth-email">Email:</label>
+                <input type="email" id="auth-email" placeholder="name@example.com" required autocomplete="email">
+            </div>
+            <div class="form-group">
+                <label for="auth-password">Пароль:</label>
+                <input type="password" id="auth-password" placeholder="Ваш пароль" required autocomplete="current-password">
+            </div>
+            <button type="submit" id="login-btn" class="btn btn-primary">Войти</button>
+            <div id="auth-error" class="error-message hidden"></div>
+        </form>
+
+        <!-- Основное приложение (доступно после входа) -->
+        <div id="app-content" class="hidden">
+            <!-- Форма добавления новой заметки -->
+            <form id="note-form" class="card">
+                <div class="form-group">
+                    <label for="note-date">Дата заметки:</label>
+                    <input type="date" id="note-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="note-title">Заголовок:</label>
+                    <input type="text" id="note-title" placeholder="Например: Встреча, задачи на день..." required>
+                </div>
+                <div class="form-group">
+                    <label for="note-text">Текст заметки:</label>
+                    <textarea id="note-text" rows="4" placeholder="Введите текст заметки..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Сохранить заметку</button>
+            </form>
+
+            <!-- Поисковая строка по дате и тексту -->
+            <div class="search-bar card">
+                <div class="search-group">
+                    <label for="search-date">Поиск по дате:</label>
+                    <input type="date" id="search-date">
+                </div>
+                <div class="search-group">
+                    <label for="search-text">Поиск по слову:</label>
+                    <input type="text" id="search-text" placeholder="Ключевое слово...">
+                </div>
+                <button type="button" id="reset-search" class="btn btn-secondary">Сбросить</button>
+            </div>
+
+            <!-- Список сохраненных заметок -->
+            <div id="notes-list" class="notes-list"></div>
+        </div>
     </div>
 
-    <script src="script.js"></script>
+    <!-- Подключаем скрипт как ES-модуль для работы с Firebase v10+ -->
+    <script type="module" src="script.js"></script>
 </body>
-</html> 
+</html>
